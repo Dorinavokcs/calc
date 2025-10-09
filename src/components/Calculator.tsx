@@ -18,7 +18,7 @@ const Calculator: React.FC<CalculatorProps> = ({darkT}) => {
 
     useEffect(() => {
         n1Ref.current?.focus();
-        localStorage.setItem("prevOperation",)
+        localStorage.setItem("prevOperation",history.toString())
     }, [result])
 
     const handleSubmit = (e: React.FormEvent) => {
