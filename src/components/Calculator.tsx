@@ -1,10 +1,16 @@
 import React, { useRef, useState, useEffect } from "react"
+import PrevCalc from "./PrevCalc";
 
-const Calculator: React.FC = () => {
+type CalculatorProps = {
+    darkT: boolean;
+}
+
+const Calculator: React.FC<CalculatorProps> = ({darkT}) => {
     const [n1, setN1] = useState<number | string>("");
     const [n2, setN2] = useState<number | string>("");
     const [op, SetOp] = useState<string>("");
     const [result, setResult] = useState<number | string | null>("");
+    const [history, setHistory] = useState<string[]>([]);
 
     const n1Ref = useRef<HTMLInputElement | null>(null)
     const n2Ref = useRef<HTMLInputElement | null>(null)
@@ -12,7 +18,8 @@ const Calculator: React.FC = () => {
 
     useEffect(() => {
         n1Ref.current?.focus();
-    }, [])
+        localStorage.setItem("prevOperation",)
+    }, [result])
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -48,6 +55,7 @@ const Calculator: React.FC = () => {
                 break
         }
         setResult(calcResult)
+        setHistory(prev=>calcResult ? [...prev , `${num1} ${op} ${num2}= ${calcResult}`]: prev)
     }
 
     const handleReset = () => {
@@ -60,13 +68,13 @@ const Calculator: React.FC = () => {
     return (
         <form
             onSubmit={handleSubmit}
-            className="w-[60vw] flex flex-col gap-5 items-center">
+            className="w-[70vw]  flex flex-col gap-7 items-center">
             <article>
                 <input
                     ref={n1Ref}
                     type="number"
                     placeholder="Első szám"
-                    className="text-3xl text-center p-1 shadow-lg shadow-indigo-600/50"
+                    className="text-3xl text-center  p-1 shadow-xl/30 shadow-black-50/50"
                     onChange={e => setN1(e.target.value === "" ? "" : Number(e.target.value))}
                     value={n1}
                 />
@@ -86,7 +94,7 @@ const Calculator: React.FC = () => {
                     ref={n2Ref}
                     type="number"
                     placeholder="Második szám"
-                    className="text-3xl text-center p-1 shadow-lg shadow-indigo-500/50"
+                    className="text-3xl text-center p-1 shadow-xl/30 shadow-black-50/50"
                     onChange={e => setN2(e.target.value === "" ? "" : Number(e.target.value))}
                     value={n2}
                 />
@@ -94,22 +102,28 @@ const Calculator: React.FC = () => {
                     type="number"
                     placeholder="Eredmény"
                     readOnly
-                    className="text-3xl text-center p-1"
+                    className={`${darkT ? "text-white":"text-black"}text-3xl text-center p-1`}
                     value={result === null ? "" : result}
                 />
             </article>
             <div className="buttons flex justify-around gap-20 w-full">
                 <button
                     type="submit"
-                    className="px-1 py-1 rounded-lg bg-indigo-400 text-lg hover:bg-indigo-600  text-amber-50 w-full shadow-md shadow-black"
+                    className={`${darkT? "bg-indigo-800 text-lg hover:bg-indigo-900 text-white" : "bg-indigo-400 text-lg hover:bg-indigo-600  text-black"} px-1 py-1 rounded-lg   text-amber-50 w-full shadow-md shadow-black cursor-pointer`}
                 >Számolás</button>
                 <button
                     onClick={handleReset}
                     type="button"
-                    className="px-1 py-1 rounded-lg bg-pink-400 text-lg hover:bg-pink-600 shadow-md shadow-black text-amber-50 w-full"
+                    className={`${darkT? "bg-pink-800 text-lg hover:bg-pink-900 text-white": "bg-pink-400 text-lg hover:bg-pink-600 text-black"}  px-1 py-1 rounded-lg shadow-md shadow-black text-amber-50 w-full cursor-pointer`}
 
                 >Törlés</button>
             </div>
+            <section>
+          <h3 className='text-xl'>{history.length>0?"Korábbi műveletek": ""}</h3>
+          <ul>
+            {history.map((h, i)=><PrevCalc key={i} item = {h}/>)}
+          </ul>
+        </section>
         </form>
     )
 }

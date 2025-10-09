@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
-body {
+/* body {
   height: 100vh;
   background: linear-gradient(rgb(255, 255, 255), rgb(204, 0, 255));
+} */
+ @import "tailwindcss";
+
+body {
+  height: 100vh;
+  background: linear-gradient(rgb(255, 255, 255), rgb(204, 0, 255)); 
 }
+
+body.dark-mode {
+  background: linear-gradient(rgb(30, 30, 30), rgb(204, 0, 255)); 
+  color: white; 
+}
+
